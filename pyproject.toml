@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "streaming-sse-json-repair"
+version = "0.1.0"
+description = "Incrementally repairs truncated streaming LLM JSON payloads including unclosed strings, escape sequences, missing colons, and trailing commas into valid dicts"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+streaming-sse-json-repair = "streaming_sse_json_repair.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["streaming_sse_json_repair*"]
